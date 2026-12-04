@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Pemeriksaan Umum - SMARTSEHAT</title>
+    <!-- Memuat Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f8f9fa;
+            font-family: Arial, sans-serif;
+        }
+        .sidebar {
+            width: 250px;
+            background-color: #ffffff;
+            height: 100vh;
+            position: fixed;
+            border-right: 1px solid #dee2e6;
+            top: 0;
+            left: 0;
+            z-index: 100;
+        }
+        .sidebar .nav-link {
+            cursor: pointer;
+            color: #333;
+        }
+        .sidebar .nav-link.active {
+            color: #0d6efd !important;
+            font-weight: bold;
+            background-color: #e7f1ff;
+            border-radius: 4px;
+        }
+        .main-content {
+            margin-left: 250px;
+            padding: 20px;
+        }
+        .card-custom {
+            background: #ffffff;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        /* Pengaturan Halaman Sidebar */
+        .halaman-sidebar {
+            display: none;
+        }
+        .halaman-sidebar.active {
+            display: block !important;
+        }
+        /* Pengaturan Tab SOAP */
+        .tab-konten {
+            display: none;
+        }
+        .tab-konten.active {
+            display: block !important;
+        }
+        .nav-tabs {
+            display: flex !important;
+            flex-wrap: nowrap !important;
+            border-bottom: 2px solid #dee2e6;
+        }
+        .nav-tabs .nav-link {
+            cursor: pointer;
+            border: 1px solid transparent;
+            border-top-left-radius: 0.25rem;
+            border-top-right-radius: 0.25rem;
+            padding: 8px 16px;
+        }
+        .nav-tabs .nav-link.active {
+            background-color: #fff;
+            border-color: #dee2e6 #dee2e6 #fff;
+            font-weight: bold;
+            color: #0d6efd !important;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Sidebar Navigasi -->
+    <div class="sidebar p-3">
+        <h4 class="text-success fw-bold">SMARTSEHAT</h4>
+        <hr>
+        <ul class="nav flex-column">
+            <li class="nav-item mb-2"><a class="nav-link menu-sidebar" id="menu-analytic" onclick="gantiHalaman('analytic')">Dashboard Analytic</a></li>
+            <li class="nav-item mb-2"><a class="nav-link menu-sidebar" id="menu-spm" onclick="gantiHalaman('spm')">Layanan SPM</a></li>
+            <li class="nav-item mb-2"><a class="nav-link menu-sidebar" id="menu-pendaftaran" onclick="gantiHalaman('pendaftaran')">Pendaftaran</a></li>
+            <li class="nav-item mb-2"><a class="nav-link menu-sidebar active" id="menu-pelayanan" onclick="gantiHalaman('pelayanan')">Pelayanan</a></li>
+            <li class="nav-item mb-2"><a class="nav-link menu-sidebar" id="menu-farmasi" onclick="gantiHalaman('farmasi')">Farmasi</a></li>
+            <li class="nav-item mb-2"><a class="nav-link menu-sidebar" id="menu-kasir" onclick="gantiHalaman('kasir')">Kasir</a></li>
+        </ul>
+    </div>
+
+    <!-- Konten Utama -->
+    <div class="main-content">
+        
+        <!-- HALAMAN 1: DASHBOARD ANALYTIC -->
+        <div id="halaman-analytic" class="halaman-sidebar card-custom">
+            <h5 class="fw-bold mb-3">Dashboard Analytic</h5>
+            <div class="row g-3 mb-4">
+                <div class="col-md-3">
+                    <div class="p-3 bg-primary text-white rounded">
+                        <h6>Total Pasien Hari Ini</h6>
+                        <h3>42 Pasien</h3>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="p-3 bg-success text-white rounded">
+                        <h6>Pasien Selesai Periksa</h6>
+                        <h3>35 Pasien</h3>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="p-3 bg-warning text-dark rounded">
+                        <h6>Antrian Berjalan</h6>
+                        <h3>7 Pasien</h3>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="p-3 bg-info text-white rounded">
+                        <h6>Rujukan PCare</h6>
+                        <h3>3 Pasien</h3>
+                    </div>
+                </div>
+            </div>
+            <div class="p-4 border rounded bg-light text-center">
+                <p class="text-muted mb-0">Grafik Kunjungan Pasien Bulanan (Statistik Ringkasan)</p>
+            </div>
+        </div>
+
+        <!-- HALAMAN 2: LAYANAN SPM -->
+        <div id="halaman-spm" class="halaman-sidebar card-custom">
+            <h5 class="fw-bold mb-3">Layanan Standar Pelayanan Minimal (SPM)</h5>
+            <table class="table table-bordered align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th>No</th>
+                        <th>Jenis Layanan SPM</th>
+                        <th>Target SPM</th>
+                        <th>Capaian</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1</td>
+                        <td>Pelayanan Kesehatan Ibu Hamil</td>
+                        <td>100%</td>
+                        <td>88%</td>
+                        <td><span class="badge bg-success">Tercapai</span></td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td>Pelayanan Kesehatan Penderita Hipertensi</td>
+                        <td>100%</td>
+                        <td>75%</td>
+                        <td><span class="badge bg-warning text-dark">Proses</span></td>
+                    </tr>
+                    <tr>
+                        <td>3</td>
+                        <td>Pelayanan Kesehatan Usia Lanjut (Prolanis)</td>
+                        <td>100%</td>
+                        <td>92%</td>
+                        <td><span class="badge bg-success">Tercapai</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- HALAMAN 3: PENDAFTARAN -->
+        <div id="halaman-pendaftaran" class="halaman-sidebar card-custom">
+            <h5 class="fw-bold mb-3">Pencarian & Pendaftaran Pasien</h5>
+            <form>
+                <div class="row mb-3">
+                    <label class="col-sm-2 col-form-label">Tanggal Kunjungan (Date of Visit)</label>
+                    <div class="col-sm-6"><input type="date" class="form-control"></div>
+                </div>
+                <div class="row mb-3">
+                    <label class="col-sm-2 col-form-label">NIK</label>
+                    <div class="col-sm-6"><input type="text" class="form-control" placeholder="340xxx"></div>
+                </div>
+                <div class="row mb-3">
+                    <label class="col-sm-2 col-form-label">Nama<br>(Name)</label>
+                    <div class="col-sm-6"><input type="text" class="form-control" placeholder="Nama Pasien"></div>
+                </div>
+                <div class="row mb-3">
+                    <label class="col-sm-2 col-form-label">Kepala Keluarga<br>(Head of family)</label>
+                    <div class="col-sm-6"><input type="text" class="form-control" placeholder="Kepala Keluarga"></div>
+                </div>
+                <div class="row mb-3">
+                    <label class="col-sm-2 col-form-label">Tempat Lahir<br>(Place of birth) </label>
+                    <div class="col-sm-6"><input type="text" class="form-control" placeholder="Tempat Lahir"></div>
+                </div>
+                <div class="row mb-3">
+                    <label class="col-sm-2 col-form-label">Tanggal Lahir<br>(Date of birth)</label>
+                    <div class="col-sm-6"><input type="date" class="form-control"></div>
+                </div>
+                <div class="row mb-3">
+                    <label class="col-sm-2 col-form-label">Jenis Kelamin<br>(Gender)</label>
+                    <div class="col-sm-6">
+                        <select class="form-select" name="jenis_kelamin">
+                            <option value="" disabled selected>-- Pilih Jenis Kelamin --</option>
+                            <option value="Laki-laki">Laki-laki<br>(Man)</option>
+                            <option value="Perempuan">Perempuan<br>(Woman)</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="row mb-3">
+                    <label class="col-sm-2 col-form-label">No. Telp/HP<br>(No. Telp/Mobile)</label>
+                    <div class="col-sm-6"><input type="text" class="form-control" placeholder="08xxx"></div>
+                </div>
+                <div class="row mb-3">
+                    <label class="col-sm-2 col-form-label">Alamat<br>(Address)</Address></label>
+                    <div class="col-sm-6"><input type="text" class="form-control"></div>
+                </div>
+                
+                <div class="row mb-3">
+                    <label class="col-sm-2 col-form-label">Provinsi<br>(Province)</label>
+                    <div class="col-sm-6">
+                        <select class="form-select" id="provinsi" name="provinsi">
+                            <option value="" disabled selected>-- Pilih Provinsi --</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <label class="col-sm-2 col-form-label">Kabupaten / Kota<br>(Regency/City)</label>
+                    <div class="col-sm-6">
+                        <select class="form-select" id="kabupaten" name="kabupaten" disabled>
+                            <option value="" disabled selected>-- Pilih Kabupaten/Kota --</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button type="button" class="btn btn-primary px-4">Cari Pasien</button>
+            </form>
+        </div>
+
+        <!-- HALAMAN 4: PELAYANAN (Form Pemeriksaan SOAP) -->
+        <div id="halaman-pelayanan" class="halaman-sidebar active card-custom">
+            
+            <!-- Header Form & Alergi -->
+            <div class="mb-3 border-bottom pb-3">
+                <div class="row g-2 align-items-center">
+                    <div class="col-md-4">
+                        <select class="form-select form-select-sm"><option>Alergi Makanan</option></select>
+                    </div>
+                    <div class="col-md-4">
+                        <select class="form-select form-select-sm"><option>Alergi Udara</option></select>
+                    </div>
+                    <div class="col-md-4">
+                        <select class="form-select form-select-sm"><option>Alergi Obat</option></select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Header Form Pemeriksaan -->
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <div class="d-flex align-items-center gap-2">
+                    <h5 class="fw-bold mb-0">Form Pemeriksaan Umum</h5>
+                    <button class="btn btn-sm btn-info text-white rounded-circle">🔄</button>
+                    <button class="btn btn-sm btn-info text-white px-3 rounded-pill" style="background-color: #0dcaf0;">cetak persetujuan tindakan</button>
+                </div>
+                <div>
+                    <span class="badge bg-danger-subtle text-danger p-2">BMI = 15.81 BERAT BADAN KURANG (UNDERWEIGHT)</span>
+                    <span class="badge bg-success-subtle text-success p-2">TEKANAN DARAH NORMAL</span>
+                </div>
+            </div>
+
+            <!-- Tab Navigasi SOAP -->
+            <ul class="nav nav-tabs mb-4">
+                <li class="nav-item">
+                    <button type="button" class="nav-link active" id="btn-subjektif" onclick="gantiTab('subjektif')">Subjektif</button>
+                </li>
+                <li class="nav-item">
+                    <button type="button" class="nav-link text-dark" id="btn-objektif" onclick="gantiTab('objektif')">Objektif</button>
+                </li>
+                <li class="nav-item">
+                    <button type="button" class="nav-link text-dark" id="btn-assesment" onclick="gantiTab('assesment')">Assesment</button>
+                </li>
+                <li class="nav-item">
+                    <button type="button" class="nav-link text-dark" id="btn-planning" onclick="gantiTab('planning')">Planning</button>
+                </li>
+            </ul>
+
+            <!-- SUBJEKTIF -->
+            <div id="subjektif" class="tab-konten active">
+                <form>
+                    <div class="row mb-3">
+                        <label class="col-sm-3 col-form-label">Cek Status Hamil Pasien</label>
+                        <div class="col-sm-9">
+                            <select class="form-select"><option>Tidak</option><option>Ya</option></select>
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <label class="col-sm-3 col-form-label">Alloanamnesis / Autoanamnesis</label>
+                        <div class="col-sm-9">
+                            <select class="form-select"><option>Autoanamnesis</option><option>Alloanamnesis</option></select>
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <label class="col-sm-3 col-form-label">Keluhan Utama <br> (Chief complaint) </label>
+                        <div class="col-sm-9">
+                            <input type="text" class="form-control" placeholder="Keluhan Utama">
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <label class="col-sm-3 col-form-label">Riwayat Penyakit Sekarang<br>(History of current illness)</label>
+                        <div class="col-sm-9">
+                            <input type="text" class="form-control" placeholder="Riwayat Penyakit Sekarang">
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <label class="col-sm-3 col-form-label">Riwayat Penyakit Dahulu<br>(Past disease history)</label>
+                        <div class="col-sm-9">
+                            <input type="text" class="form-control" placeholder="Riwayat Penyakit Dahulu">
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <label class="col-sm-3 col-form-label">Riwayat Penyakit Keluarga<br>(Family History of disease)</label>
+                        <div class="col-sm-9">
+                            <input type="text" class="form-control" placeholder="Riwayat Penyakit Keluarga">
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <label class="col-sm-3 col-form-label">Catatan Tambahan<br>(additional notes)</label>
+                        <div class="col-sm-9">
+                            <textarea class="form-control" rows="2">gejala demam : pilek, idung tersumbat dan panas, mata panas, rada kliyengan</textarea>
+                        </div>
+                    </div>
+                    <div class="mt-4">
+                        <button type="button" class="btn btn-primary px-4">Simpan</button>
+                        <button type="button" class="btn btn-danger px-4">Tutup</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- OBJEKTIF -->
+            <div id="objektif" class="tab-konten">
+                <form>
+                    <div class="row mb-3">
+                        <label class="col-sm-3 col-form-label">Tinggi Badan / Berat Badan <br> Height / Weight</label>
+                        <div class="col-sm-9">
+                            <div class="row">
+                                <div class="col-sm-6"><input type="text" class="form-control" value="153.00" placeholder="Tinggi Badan (cm)"></div>
+                                <div class="col-sm-6"><input type="text" class="form-control" value="37.00" placeholder="Berat Badan (kg)"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <label class="col-sm-3 col-form-label">Tekanan Darah <br> Blood pressure</label>
+                        <div class="col-sm-9">
+                            <div class="row">
+                                <div class="col-sm-6"><input type="text" class="form-control" value="120" placeholder="Systole"></div>
+                                <div class="col-sm-6"><input type="text" class="form-control" value="80" placeholder="Diastole"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <label class="col-sm-3 col-form-label">Nadi / Respirasi <br> Pulse / Respiration</label>
+                        <div class="col-sm-9">
+                            <div class="row">
+                                <div class="col-sm-6"><input type="text" class="form-control" value="80" placeholder="Nadi (bpm)"></div>
+                                <div class="col-sm-6"><input type="text" class="form-control" value="20" placeholder="Respirasi (x/menit)"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <label class="col-sm-3 col-form-label">Lingkar Perut / Lingkar Badan <br> Abdominal circumference / Body circumference</label>
+                        <div class="col-sm-9">
+                            <div class="row">
+                                <div class="col-sm-6"><input type="text" class="form-control" value="70.00" placeholder="Lingkar Perut (cm)"></div>
+                                <div class="col-sm-6"><input type="text" class="form-control" value="65.00" placeholder="Lingkar Badan (cm)"></div>
+                            </div> 
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <label class="col-sm-3 col-form-label">Suhu / GDS <br> Temperature / GDS</label>
+                        <div class="col-sm-9">
+                            <div class="row">
+                                <div class="col-sm-6"><input type="text" class="form-control" value="36.5" placeholder="Suhu (C)"></div>
+                                <div class="col-sm-6"><input type="text" class="form-control" value="95" placeholder="GDS (mg/dL)"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <label class="col-sm-3 col-form-label">Kesadaran</label>
+                        <div class="col-sm-9">
+                            <select class="form-select">
+                                <option selected>Compos Mentis</option>
+                                <option>Apatis</option>
+                                <option>Delirium</option>
+                                <option>Somnolen</option>
+                                <option>Sopor</option>
+                                <option>Coma</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <label class="col-sm-3 col-form-label">Pemeriksaan Fisik <br> Physical examiner</label>
+                        <div class="col-sm-9">
+                            <select class="form-select"><option>Normal / Tidak Ada Kelainan</option><option>Abnormal</option></select>
+                        </div>
+                    </div>
+                    <div class="mt-4">
+                        <button type="button" class="btn btn-primary px-4">Submit</button>
+                        <button type="button" class="btn btn-danger px-4">Tutup</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- ASSESSMENT (Disesuaikan dengan Gambar Referensi) -->
+            <div id="assesment" class="tab-konten">
+                <form>
+                    <div class="row mb-3">
+                        <label class="col-sm-3 col-form-label">Diagnosis</label>
+                        <div class="col-sm-9">
+                            <div class="input-group mb-2">
+                                <input type="text" class="form-control" placeholder="Ketikkan minimal 3 huruf diagnosa">
+                                <span class="input-group-text bg-white"><input type="checkbox" class="form-check-input mt-0"></span>
+                            </div>
+                            <textarea class="form-control mb-2" rows="2" placeholder="XPC2"></textarea>
+                            <button type="button" class="btn btn-primary btn-sm px-3">Add</button>
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <label class="col-sm-3 col-form-label">Diagnosa Naratif <br> Narrative diagnosis</label>
+                        <div class="col-sm-9">
+                            <textarea class="form-control" rows="2" placeholder="Diagnosa naratif"></textarea>
+                        </div>
+                    </div>
+                    <div class="mt-4">
+                        <button type="button" class="btn btn-primary px-4">Simpan</button>
+                        <button type="button" class="btn btn-danger px-4">Tutup</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- PLANNING (Disesuaikan dengan Gambar Referensi) -->
+            <div id="planning" class="tab-konten">
+                <form>
+                    <div class="row mb-3">
+                        <label class="col-sm-3 col-form-label">Tindakan</label>
+                        <div class="col-sm-9">
+                            <input type="text" class="form-control mb-2" placeholder="Ketikkan minimal 2 huruf tindakan">
+                            <input type="text" class="form-control mb-2" placeholder="Catatan tindakan...">
+                            <button type="button" class="btn btn-primary btn-sm px-3">Add</button>
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <label class="col-sm-3 col-form-label">Non</label>
+                        <div class="col-sm-9">
+                            <input type="text" class="form-control mb-2" placeholder="Ketikkan minimal 2 huruf">
+                            <input type="text" class="form-control mb-2" placeholder="Catatan...">
+                            <button type="button" class="btn btn-primary btn-sm px-3">Add</button>
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <label class="col-sm-3 col-form-label">Rakor/Resep obat</label>
+                        <div class="col-sm-9">
+                            <div class="row g-2 align-items-center">
+                                <div class="col-md-6"><input type="text" class="form-control" placeholder="Nama obat"></div>
+                                <div class="col-md-3"><input type="text" class="form-control" placeholder="sigma 1"></div>
+                                <div class="col-md-3"><input type="text" class="form-control" placeholder="sigma 2"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <label class="col-sm-3 col-form-label">Obat</label>
+                        <div class="col-sm-9">
+                            <input type="text" class="form-control mb-2" placeholder="Ketikkan minimal 3 huruf obat">
+                            <div class="row g-2 mb-2">
+                                <div class="col-md-3"><input type="text" class="form-control" value="1" placeholder="Jumlah"></div>
+                                <div class="col-md-3">
+                                    <select class="form-select"><option>Tablet</option><option>Kapsul</option><option>Bungkus</option></select>
+                                </div>
+                                <div class="col-md-3">
+                                    <select class="form-select"><option>Sehari</option></select>
+                                </div>
+                                <div class="col-md-3"><input type="text" class="form-control" value="3" placeholder="Aturan"></div>
+                            </div>
+                            <input type="text" class="form-control mb-2" placeholder="Catatan...">
+                            <button type="button" class="btn btn-primary btn-sm px-3">Add</button>
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <label class="col-sm-3 col-form-label">Obat Racikan</label>
+                        <div class="col-sm-9">
+                            <input type="text" class="form-control mb-2" placeholder="Nama Obat Racikan">
+                            <div class="row g-2 mb-2">
+                                <div class="col-md-3"><input type="text" class="form-control" value="1" placeholder="Jumlah"></div>
+                                <div class="col-md-3">
+                                    <select class="form-select"><option>Bungkus</option><option>Puyer</option></select>
+                                </div>
+                                <div class="col-md-3">
+                                    <select class="form-select"><option>Sehari</option></select>
+                                </div>
+                                <div class="col-md-3"><input type="text" class="form-control" value="3" placeholder="Aturan"></div>
+                            </div>
+                            <input type="text" class="form-control mb-2" placeholder="Catatan minimal 3 huruf obat">
+                            <input type="text" class="form-control mb-2" value="1" placeholder="Jumlah">
+                            <button type="button" class="btn btn-primary btn-sm px-3">Add</button>
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <label class="col-sm-3 col-form-label">Advice</label>
+                        <div class="col-sm-9">
+                            <textarea class="form-control mb-1" rows="2" placeholder="Saran untuk pasien"></textarea>
+                            <small class="text-danger">Harus diisi untuk bridging ke terapi non obat minimal 4 karakter</small>
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <label class="col-sm-3 col-form-label">Narasi</label>
+                        <div class="col-sm-9">
+                            <textarea class="form-control" rows="2" placeholder="Evaluasi pasien"></textarea>
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <label class="col-sm-3 col-form-label">Prognosa</label>
+                        <div class="col-sm-9">
+                            <select class="form-select"><option>Sana (Sembuh)</option><option>Bona (Baik)</option><option>Mala (Buruk)</option></select>
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <label class="col-sm-3 col-form-label">Tindak Lanjut</label>
+                        <div class="col-sm-9">
+                            <select class="form-select"><option>Rawat Jalan</option><option>Rujukan</option><option>Pulang</option></select>
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <label class="col-sm-3 col-form-label">Tanggal Rencana Kembali</label>
+                        <div class="col-sm-9">
+                            <div class="row align-items-center">
+                                <div class="col-sm-6"><input type="date" class="form-control" value="2026-10-06"></div>
+                                <div class="col-sm-6">
+                                    <div class="form-check form-switch">
+                                        <input class="form-check-input" type="checkbox" id="flexSwitchCheckDefault">
+                                        <label class="form-check-label" for="flexSwitchCheckDefault">Aktif</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-4">
+                        <button type="button" class="btn btn-primary px-4">Simpan</button>
+                        <button type="button" class="btn btn-danger px-4">Tutup</button>
+                    </div>
+                </form>
+            </div>
+
+        </div>
+
+        <!-- HALAMAN 5: FARMASI -->
+        <div id="halaman-farmasi" class="halaman-sidebar card-custom">
+            <h5 class="fw-bold mb-3">Modul Farmasi & Resep</h5>
+            <div class="row mb-3">
+                <div class="col-md-8">
+                    <input type="text" class="form-control" placeholder="Cari nama obat / nomor resep...">
+                </div>
+                <div class="col-md-4">
+                    <button class="btn btn-primary w-100">Cari Prescription</button>
+                </div>
+            </div>
+            <table class="table table-hover align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th>No Resep</th>
+                        <th>Nama Pasien</th>
+                        <th>Obat</th>
+                        <th>Status Depo</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>R-001</td>
+                        <td>Ahmad Subagyo</td>
+                        <td>Paracetamol 500mg (10 Tab)</td>
+                        <td><span class="badge bg-warning text-dark">Menunggu Penyiapan</span></td>
+                        <td><button class="btn btn-sm btn-success">Proses Obat</button></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- HALAMAN 6: KASIR -->
+        <div id="halaman-kasir" class="halaman-sidebar card-custom">
+            <h5 class="fw-bold mb-3">Modul Kasir & Pembayaran</h5>
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <label class="form-label">No. Rekam Medis / Nama Pasien</label>
+                    <input type="text" class="form-control" placeholder="Masukkan No. RM">
+                </div>
+                <div class="col-md-6 align-self-end">
+                    <button class="btn btn-primary">Tampilkan Tagihan</button>
+                </div>
+            </div>
+            <div class="p-3 border rounded bg-light mb-3">
+                <h6>Rincian Biaya Pasien</h6>
+                <div class="d-flex justify-content-between mb-1"><span>Jasa Pemeriksaan Umum:</span> <strong>Rp 35.000</strong></div>
+                <div class="d-flex justify-content-between mb-1"><span>Obat-obatan:</span> <strong>Rp 15.000</strong></div>
+                <hr>
+                <div class="d-flex justify-content-between text-primary h5"><span>Total Bayar:</span> <strong>Rp 50.000</strong></div>
+            </div>
+            <button class="btn btn-success px-4">Cetak Kwitansi & Bayar</button>
+        </div>
+
+    </div>
+
+    <!-- Script JavaScript -->
+    <script>
+        const apiBase = "https://www.emsifa.com/api-wilayah-indonesia/v2";
+        const selectProvinsi = document.getElementById('provinsi');
+        const selectKabupaten = document.getElementById('kabupaten');
+
+        fetch(`${apiBase}/provinces.json`)
+            .then(response => response.json())
+            .then(provinces => {
+                provinces.forEach(prov => {
+                    let opt = document.createElement('option');
+                    opt.value = prov.id; 
+                    opt.text = prov.name;
+                    selectProvinsi.appendChild(opt);
+                });
+            });
+
+        selectProvinsi.addEventListener('change', function() {
+            const idProvinsi = this.value;
+            selectKabupaten.innerHTML = '<option value="" disabled selected>-- Pilih Kabupaten/Kota --</option>';
+            selectKabupaten.disabled = true;
+
+            if (idProvinsi) {
+                fetch(`${apiBase}/regencies/${idProvinsi}.json`)
+                    .then(response => response.json())
+                    .then(regencies => {
+                        regencies.forEach(kab => {
+                            let opt = document.createElement('option');
+                            opt.value = kab.name; 
+                            opt.text = kab.name;
+                            selectKabupaten.appendChild(opt);
+                        });
+                        selectKabupaten.disabled = false;
+                    });
+            }
+        });
+
+        function gantiHalaman(idHalaman) {
+            var daftarHalaman = document.querySelectorAll('.halaman-sidebar');
+            daftarHalaman.forEach(function(halaman) {
+                halaman.classList.remove('active');
+            });
+
+            var daftarMenu = document.querySelectorAll('.menu-sidebar');
+            daftarMenu.forEach(function(menu) {
+                menu.classList.remove('active');
+            });
+
+            document.getElementById('halaman-' + idHalaman).classList.add('active');
+            document.getElementById('menu-' + idHalaman).classList.add('active');
+        }
+
+        function gantiTab(idTab) {
+            var daftarKonten = document.querySelectorAll('.tab-konten');
+            daftarKonten.forEach(function(konten) {
+                konten.classList.remove('active');
+            });
+
+            var daftarTombol = document.querySelectorAll('.nav-tabs .nav-link');
+            daftarTombol.forEach(function(tombol) {
+                tombol.classList.remove('active');
+                tombol.classList.add('text-dark');
+            });
+
+            document.getElementById(idTab).classList.add('active');
+            var tombolAktif = document.getElementById('btn-' + idTab);
+            tombolAktif.classList.add('active');
+            tombolAktif.classList.remove('text-dark');
+        }
+    </script>
+</body>
+</html>
